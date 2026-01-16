@@ -1,9 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
-// import stationsReducer from '../features/stations/stationsSlice';
+// ici on importe le reducer des stations, comme sa redux il peut gerer les stations
+import stationsReducer from '../features/stations/stationsSlice';
 
 export const store = configureStore({
   reducer: {
-    // stations: stationsReducer,
+    stations: stationsReducer,
   },
 });
 
