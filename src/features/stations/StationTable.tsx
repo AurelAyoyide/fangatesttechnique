@@ -39,12 +39,12 @@ function StationTable() {
     <div className="space-y-6">
       {/* filtres minimaliste */}
       <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-        <input 
+        <Input 
           type="text"
           placeholder="Rechercher une station..." 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="input input-bordered w-full md:w-80 bg-gray-50 border-gray-200 focus:border-gray-400 focus:outline-none"
+          className="w-full md:w-80 bg-gray-50 border-gray-200 focus:border-gray-400 focus:outline-none"
         />
         
         <div className="flex gap-3">
@@ -58,12 +58,13 @@ function StationTable() {
             <option value="maintenance">Maintenance</option>
           </select>
 
-          <button 
-            className="btn btn-ghost text-gray-600 hover:text-gray-900"
+          <Button 
+            variant="ghost"
+            className="text-gray-600 hover:text-gray-900"
             onClick={() => dispatch(setSortByBatteries(sortByBatteries === 'asc' ? 'desc' : 'asc'))}
           >
             {sortByBatteries === 'asc' ? '↑' : '↓'} Batteries
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -88,13 +89,9 @@ function StationTable() {
                     <div className="text-sm text-gray-400 font-mono">{station.id}</div>
                   </td>
                   <td className="py-5">
-                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
-                      station.status === 'active' 
-                        ? 'bg-green-50 text-green-700' 
-                        : 'bg-orange-50 text-orange-700'
-                    }`}>
+                    <Badge variant={station.status === 'active' ? 'success' : 'error'}>
                       {station.status === 'active' ? 'Active' : 'Maintenance'}
-                    </span>
+                    </Badge>
                   </td>
                   <td className="py-5">
                     <span className="text-2xl font-semibold text-gray-900">{station.available_batteries}</span>

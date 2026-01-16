@@ -9,9 +9,9 @@ export function Navbar() {
       <div className="container mx-auto px-6 md:px-12 py-6">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center group-hover:bg-gray-800 transition-colors">
+            {/* <div className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center group-hover:bg-gray-800 transition-colors">
               <span className="text-white font-bold text-lg">F</span>
-            </div>
+            </div> */}
             <span className="text-2xl font-semibold tracking-tight text-gray-900">Fanga</span>
           </Link>
           

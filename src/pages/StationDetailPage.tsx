@@ -42,13 +42,9 @@ function StationDetailPage() {
               <h1 className="text-4xl font-semibold text-gray-900 mb-2">{station.name}</h1>
               <p className="text-sm text-gray-400 font-mono">{station.id}</p>
             </div>
-            <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium ${
-              station.status === 'active' 
-                ? 'bg-green-50 text-green-700' 
-                : 'bg-orange-50 text-orange-700'
-            }`}>
-              {station.status === 'active' ? 'Active' : 'En maintenance'}
-            </span>
+              <Badge variant={station.status === 'active' ? 'success' : 'error'}>
+                {station.status === 'active' ? 'Active' : 'En maintenance'}
+              </Badge>
           </div>
         </div>
 
